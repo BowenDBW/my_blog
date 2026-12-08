@@ -157,6 +157,13 @@
       const open = drawer.classList.toggle('is-open');
       menuBtn.setAttribute('aria-expanded', String(open));
       drawer.setAttribute('aria-hidden', String(!open));
+      if (open) {
+        const navShellEl = document.getElementById('navShell');
+        if (navShellEl) {
+          navShellEl.classList.remove('is-quiet');
+          navShellEl.classList.add('is-revealed');
+        }
+      }
     });
 
     drawer.querySelectorAll('[data-mobile-close]').forEach(function (link) {
