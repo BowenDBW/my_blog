@@ -15,6 +15,7 @@
 html {
   font-size: var(--lg-base-size, 16px);
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   background-color: var(--bg);
   transition: background-color 0.4s ease;
   -webkit-font-smoothing: antialiased;
@@ -1649,45 +1650,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 /* ----------------------------------------------------------------------------
- * Footer
- * ---------------------------------------------------------------------------- */
-.site-footer {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: var(--lg-max-w);
-  margin: 0 auto 24px;
-  padding: 0 20px;
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 16px 26px;
-  border-radius: var(--lg-pill);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.footer-left,
-.footer-right {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.footer-link {
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-.footer-link:hover { color: var(--accent); }
-
-/* ----------------------------------------------------------------------------
  * Responsive Breakpoints
  * ---------------------------------------------------------------------------- */
 @media (max-width: 980px) {
@@ -1705,11 +1667,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
   .post-card-link,
   .post-body,
   .plain-post-head { padding: 24px 20px; }
-  .footer-inner {
-    border-radius: 20px;
-    justify-content: center;
-    text-align: center;
-  }
   .lightbox-prev { left: 10px; }
   .lightbox-next { right: 10px; }
 }

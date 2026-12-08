@@ -318,7 +318,7 @@
       el.style.setProperty('--my', py + '%');
     }, { passive: true });
   }
-  document.querySelectorAll('.glass-nav, .site-footer .glass-panel, .mobile-drawer-inner').forEach(attachSpecular);
+  document.querySelectorAll('.glass-nav, .mobile-drawer-inner').forEach(attachSpecular);
 
   // 5-11. Page-Stage Specific Effects (Cleanly torn down and re-initialized on PJAX swap)
   let stageCleanups = [];
