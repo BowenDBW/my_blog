@@ -288,7 +288,7 @@
           <time datetime="2025-06-16">2025-06-16</time>
           
           <span>·</span>
-          <span>1034 字</span>
+          <span>1027 字</span>
           <span>·</span>
           <span>4 min read</span>
           
@@ -296,7 +296,7 @@
       </header>
 
       <div class="post-body glass-panel markdown-body" id="postBody">
-        <h1 id="Ubuntu安装Texlive配置VsCode"><a href="#Ubuntu安装Texlive配置VsCode" class="headerlink" title="Ubuntu安装Texlive配置VsCode"></a>Ubuntu安装Texlive配置VsCode</h1><p>由于官方教程没有对细分系统作具体说明，GPT的出现让我失去思考的动力，所以辛苦大模型了，我只负责搬运之前不曾出现过的具体教程。</p>
+        <p>由于官方教程没有对细分系统作具体说明，GPT的出现让我失去思考的动力，所以辛苦大模型了，我只负责搬运之前不曾出现过的具体教程。</p>
 <p>[全篇由Deepseek-V3总结翻译]</p>
 <h2 id="安装步骤-Vim-用户专属写法"><a href="#安装步骤-Vim-用户专属写法" class="headerlink" title="安装步骤 (Vim 用户专属写法)"></a>安装步骤 (Vim 用户专属写法)</h2><figure class="highlight powershell"><table><tr><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">cd</span> /tmp<br><span class="hljs-built_in">wget</span> https://mirror.ctan.org/systems/texlive/tlnet/<span class="hljs-built_in">install-tl</span><span class="hljs-literal">-unx</span>.tar.gz<br>tar xzf <span class="hljs-built_in">install-tl</span><span class="hljs-literal">-unx</span>.tar.gz<br><span class="hljs-built_in">cd</span> <span class="hljs-built_in">install-tl</span><span class="hljs-literal">-2</span>*<br>sudo ./<span class="hljs-built_in">install-tl</span> <span class="hljs-literal">--no-interaction</span><br></code></pre></td></tr></table></figure>
 
@@ -369,10 +369,10 @@
 
     
     <aside class="post-toc-col" aria-label="文章目录">
-      <div class="toc-card glass-panel">
+      <div class="toc-card">
         <div class="toc-title">目录</div>
         <div class="toc-body" id="postToc">
-          <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Ubuntu%E5%AE%89%E8%A3%85Texlive%E9%85%8D%E7%BD%AEVsCode"><span class="toc-text">Ubuntu安装Texlive配置VsCode</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E6%AD%A5%E9%AA%A4-Vim-%E7%94%A8%E6%88%B7%E4%B8%93%E5%B1%9E%E5%86%99%E6%B3%95"><span class="toc-text">安装步骤 (Vim 用户专属写法)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%B8%E8%BD%BD-TeX-Live-Vim-%E9%A3%8E%E6%A0%BC"><span class="toc-text">卸载 TeX Live (Vim 风格)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%8C%E6%95%B4%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E9%85%8D%E7%BD%AE%EF%BC%88Vim-%E6%96%B9%E5%BC%8F%EF%BC%89"><span class="toc-text">完整环境变量配置（Vim 方式）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AB%98%E7%BA%A7%E9%85%8D%E7%BD%AE%E6%8A%80%E5%B7%A7"><span class="toc-text">高级配置技巧</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-text">注意事项</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E9%94%AE%E9%85%8D%E7%BD%AE%E5%91%BD%E4%BB%A4%EF%BC%88Vim-%E7%94%A8%E6%88%B7%E7%89%88%EF%BC%89"><span class="toc-text">一键配置命令（Vim 用户版）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E6%88%90%E5%8A%9F%E5%90%8E%E7%9A%84%E6%96%87%E5%AD%97"><span class="toc-text">安装成功后的文字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AB%98%E7%BA%A7%E6%8A%80%E5%B7%A7"><span class="toc-text">高级技巧</span></a></li></ol></li></ol>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E6%AD%A5%E9%AA%A4-Vim-%E7%94%A8%E6%88%B7%E4%B8%93%E5%B1%9E%E5%86%99%E6%B3%95"><span class="toc-text">安装步骤 (Vim 用户专属写法)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%B8%E8%BD%BD-TeX-Live-Vim-%E9%A3%8E%E6%A0%BC"><span class="toc-text">卸载 TeX Live (Vim 风格)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%8C%E6%95%B4%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E9%85%8D%E7%BD%AE%EF%BC%88Vim-%E6%96%B9%E5%BC%8F%EF%BC%89"><span class="toc-text">完整环境变量配置（Vim 方式）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AB%98%E7%BA%A7%E9%85%8D%E7%BD%AE%E6%8A%80%E5%B7%A7"><span class="toc-text">高级配置技巧</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-text">注意事项</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E9%94%AE%E9%85%8D%E7%BD%AE%E5%91%BD%E4%BB%A4%EF%BC%88Vim-%E7%94%A8%E6%88%B7%E7%89%88%EF%BC%89"><span class="toc-text">一键配置命令（Vim 用户版）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E6%88%90%E5%8A%9F%E5%90%8E%E7%9A%84%E6%96%87%E5%AD%97"><span class="toc-text">安装成功后的文字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AB%98%E7%BA%A7%E6%8A%80%E5%B7%A7"><span class="toc-text">高级技巧</span></a></li></ol>
         </div>
       </div>
     </aside>

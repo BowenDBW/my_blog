@@ -958,24 +958,13 @@ html[data-theme="dark"] .icon-moon { display: none; }
  * Post Detail & Floating TOC
  * ---------------------------------------------------------------------------- */
 .post-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-
-.post-layout.has-toc {
-  grid-template-columns: minmax(0, 1fr) 252px;
+  position: relative;
+  width: 100%;
 }
 
 .post-main {
-  min-width: 0;
-}
-
-.post-layout:not(.has-toc) .post-main {
-  max-width: var(--lg-read-w);
-  margin: 0 auto;
   width: 100%;
+  min-width: 0;
 }
 
 .post-body {
@@ -983,23 +972,39 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .post-toc-col {
-  position: sticky;
-  top: 86px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% + 22px);
+  width: clamp(144px, calc((100vw - var(--lg-max-w)) / 2 - 26px), 236px);
 }
 
 .toc-card {
-  padding: 20px 22px;
-  max-height: calc(100vh - 120px);
+  position: sticky;
+  top: 108px;
+  padding: 4px 0;
+  max-height: calc(100vh - 136px);
   overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.toc-card::-webkit-scrollbar {
+  display: none;
 }
 
 .toc-title {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 680;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
-  margin-bottom: 12px;
+  padding: 0 10px;
+  margin-bottom: 10px;
 }
 
 .toc-body ol {
@@ -1009,26 +1014,38 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .toc-body ol ol {
-  padding-left: 14px;
-  margin-top: 4px;
+  padding-left: 12px;
+  margin-top: 3px;
 }
 
 .toc-body li {
-  margin: 4px 0;
+  margin: 3px 0;
 }
 
 .toc-body a {
   display: block;
-  padding: 4px 8px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--text-secondary);
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.toc-body a:hover,
+.toc-body a:hover {
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.045);
+}
+
+html[data-theme="dark"] .toc-body a:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
 .toc-body a.is-active {
   color: var(--accent);
+  font-weight: 600;
   background: var(--accent-soft);
 }
 
@@ -1652,9 +1669,11 @@ html[data-theme="dark"] .icon-moon { display: none; }
 /* ----------------------------------------------------------------------------
  * Responsive Breakpoints
  * ---------------------------------------------------------------------------- */
-@media (max-width: 980px) {
-  .post-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1420px) {
   .post-toc-col { display: none; }
+}
+
+@media (max-width: 980px) {
   .photo-grid { grid-template-columns: repeat(var(--lg-photo-cols-t, 2), minmax(0, 1fr)); }
 }
 
