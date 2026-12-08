@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-mode="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自制Arxiv每日论文阅读工具 · Bowen&#39;s Blog</title>
+  <meta name="description" content="Bowen Deng&#39;s personal blog — thoughts on technology, music, life, and photography.">
+  
+  <link rel="icon" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  
+
+  <!-- Browser-first light/dark mode detection (session override only) -->
+  <script>
+    (function() {
+      try { localStorage.removeItem('lg-theme'); } catch (e) {}
+      var saved = null;
+      try { saved = sessionStorage.getItem('lg-theme-override'); } catch (e) {}
+      var def = 'auto';
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved || (def === 'auto' ? (prefersDark ? 'dark' : 'light') : def);
+      document.documentElement.setAttribute('data-theme', mode);
+    })();
+  </script>
+
+  <!-- Theme tokens injected from _config.liquid-glass.yml -->
+  <style>
+    :root {
+      --lg-blur: 4px;
+      --lg-sat: 185%;
+      --lg-radius: 22px;
+      --lg-pill: 999px;
+      --lg-max-w: 1080px;
+      --lg-read-w: 820px;
+      --lg-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --lg-font-mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+      --lg-base-size: 16px;
+      --lg-photo-cols-d: 3;
+      --lg-photo-cols-t: 2;
+      --lg-photo-cols-m: 1;
+      --lg-photo-gap: 18px;
+      --banner-mask: 0.32;
+
+      --bg: #eaeff7;
+      --surface: rgba(255, 255, 255, 0.38);
+      --surface-strong: rgba(255, 255, 255, 0.54);
+      --border: rgba(255, 255, 255, 0.56);
+      --specular: rgba(255, 255, 255, 0.94);
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --orb-1: rgba(116, 178, 255, 0.36);
+      --orb-2: rgba(167, 139, 250, 0.26);
+      --orb-3: rgba(125, 211, 252, 0.28);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #070b14;
+      --surface: rgba(18, 24, 38, 0.22);
+      --surface-strong: rgba(24, 32, 50, 0.34);
+      --border: rgba(255, 255, 255, 0.20);
+      --specular: rgba(255, 255, 255, 0.38);
+      --text: #f3f6fc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.18);
+      --orb-1: rgba(56, 139, 253, 0.30);
+      --orb-2: rgba(139, 92, 246, 0.24);
+      --orb-3: rgba(45, 212, 191, 0.18);
+    }
+  </style>
+
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  
+  <link rel="stylesheet" href="/custom.css">
+  
+</head>
+<body class="page-home">
+  <!-- Optical Liquid Glass Refraction & RGB Chromatic Dispersion Filters -->
+  <svg class="lg-svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="lg-refract-pill" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feImage id="lgPillMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="23" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="28" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="33" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh"/>
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh"/>
+        <feBlend in="rgCh" in2="bCh" mode="screen" result="dispersed"/>
+        <feImage id="lgPillSpec" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="specMap"/>
+        <feBlend in="dispersed" in2="specMap" mode="screen"/>
+      </filter>
+
+      <filter id="lg-refract-card" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feImage id="lgCardMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="23" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="28" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="33" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh"/>
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh"/>
+        <feBlend in="rgCh" in2="bCh" mode="screen" result="dispersed"/>
+        <feImage id="lgCardSpec" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="specMap"/>
+        <feBlend in="dispersed" in2="specMap" mode="screen"/>
+      </filter>
+    </defs>
+  </svg>
+
+  
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  
+
+  
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  
+
+  <header class="nav-shell" id="navShell">
+    <nav class="glass-nav" id="glassNav" aria-label="Main Navigation">
+      <a class="nav-brand" href="/">
+        <span class="brand-drop" aria-hidden="true"></span>
+        <span class="nav-title">Bowen&#39;s Blog</span>
+      </a>
+
+      <div class="nav-links-wrap" id="navLinksWrap">
+        <span class="nav-liquid-lens" id="navLiquidLens" aria-hidden="true"></span>
+        <ul class="nav-links" id="navLinks">
+          
+          <li>
+            <a href="/"
+               class="nav-link is-active"
+               >
+              <span>首页</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="/archives/"
+               class="nav-link"
+               >
+              <span>归档</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="/photos/"
+               class="nav-link"
+               >
+              <span>照片墙</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="/friends/"
+               class="nav-link"
+               >
+              <span>友链</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="https://www.ddwwbb.cn/"
+               class="nav-link"
+               target="_blank" rel="noopener noreferrer">
+              <span>个人主页</span>
+              
+              <svg class="ext-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <button class="glass-icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="glass-icon-btn nav-menu-btn" id="mobileMenuBtn" type="button" aria-label="打开导航菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile glass drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner glass-panel">
+        
+        <a href="/"
+           class="mobile-nav-link is-active"
+           >
+          <span>首页</span>
+          
+        </a>
+        
+        <a href="/archives/"
+           class="mobile-nav-link"
+           >
+          <span>归档</span>
+          
+        </a>
+        
+        <a href="/photos/"
+           class="mobile-nav-link"
+           >
+          <span>照片墙</span>
+          
+        </a>
+        
+        <a href="/friends/"
+           class="mobile-nav-link"
+           >
+          <span>友链</span>
+          
+        </a>
+        
+        <a href="https://www.ddwwbb.cn/"
+           class="mobile-nav-link"
+           target="_blank" rel="noopener noreferrer">
+          <span>个人主页</span>
+          
+          <svg class="ext-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          
+        </a>
+        
+      </div>
+    </div>
+  </header>
+
+  
+
+<main class="main-container no-cover-main">
+  <article class="post-layout has-toc">
+    <div class="post-main">
+      <header class="plain-post-head glass-panel">
+        <h1 class="plain-post-title">自制Arxiv每日论文阅读工具</h1>
+        <div class="plain-post-meta">
+          <time datetime="2025-05-09">2025-05-09</time>
+          
+          <span>·</span>
+          <span>590 字</span>
+          <span>·</span>
+          <span>2 min read</span>
+          
+        </div>
+      </header>
+
+      <div class="post-body glass-panel markdown-body" id="postBody">
+        <p><img src="https://i.imgur.com/hz9Oi63.png" alt="主界面UI"></p>
+<h3 id="简短介绍"><a href="#简短介绍" class="headerlink" title="简短介绍"></a>简短介绍</h3><p><strong>[免责声明]</strong> 以下吹牛文字由AI生成:</p>
+<p>现有的学术文献搜索工具在针对 Arxiv 平台的检索时，往往存在一定的局限性。Arxiv 本身虽提供基础搜索功能，但缺乏 <strong>细致的筛选机制</strong>，用户难以高效定位特定时间段内的相关研究；Google Scholar 作为通用学术搜索平台，覆盖范围广，但搜索结果 <strong>缺乏绝对的关联性，筛选范围过大</strong>，往往无法精准呈现最新研究动态，且使用体验较为繁琐；此外，部分第三方网站虽提供一定的筛选功能，但通常仅基于 <strong>一两种搜索策略</strong>，功能过于简单，难以满足多维度的检索需求。这些问题导致研究人员在查找最新文献、跟踪研究热点时，仍需耗费大量精力筛选和比对相关论文。</p>
+<p>为弥补这些不足，本项目推出 <strong>Daily Arxiv</strong> 网站，打造一个更加精准、高效、且功能丰富的 Arxiv 文献搜索平台。网站每 <strong>4 小时</strong> 自动抓取 Arxiv 最新论文，并存入数据库，确保用户始终可以获取最新研究成果。用户在检索时可根据 <strong>时间范围、话题类别、特定学者</strong> 进行精准筛选，还支持 <strong>模糊关键词匹配</strong> 来查找相关文章或作者。此外，网站提供 <strong>文章收藏功能</strong>，使用户能够保存重要论文，便于后续研究使用。这种模式既 <strong>弥补了 Arxiv 站内搜索的局限性</strong>，也 <strong>突破了订阅学者动态的限制</strong>，使得用户能够更加主动、灵活地探索学术文献。</p>
+<h3 id="特性"><a href="#特性" class="headerlink" title="特性"></a>特性</h3><ol>
+<li><p>多用户系统，一次部署多人使用</p>
+</li>
+<li><p>前后端分离，爬虫脚本 和 AI脚本亦与网站后端分离，耦合度低，增删自如</p>
+</li>
+<li><p>每个文章信息只存储标题摘要与一个文章编号，占用空间极小，查看 pdf， htm l或 arxiv 介绍页只提供跳转。、</p>
+</li>
+<li><p>[<strong>新</strong>] 支持 ai 对话，ai 检索和 ai 总结</p>
+<p><img src="https://i.imgur.com/oxw7rRV.png" alt="ai对话"></p>
+<p><img src="https://i.imgur.com/EvlEM4D.png" alt="ai检索"></p>
+<p><img src="https://i.imgur.com/dIMO62U.png" alt="ai总结"></p>
+</li>
+</ol>
+
+      </div>
+
+      <nav class="post-pager" aria-label="相邻文章">
+        
+        <a href="/posts/Ubuntu%E5%AE%89%E8%A3%85Texlive%E9%85%8D%E7%BD%AEVsCode/" class="pager-card glass-panel glass-panel-refract">
+          <span class="pager-dir">&larr; 上一篇</span>
+          <span class="pager-title">Ubuntu安装Texlive配置VsCode</span>
+        </a>
+        
+        
+        <a href="/posts/%E5%AF%92%E5%81%87%E6%95%B4%E6%B4%BB%E5%AE%9E%E5%BD%95-%E5%AF%92%E5%81%87%E6%95%B4%E6%B4%BB%E5%AE%9E%E5%BD%95/" class="pager-card glass-panel glass-panel-refract pager-next">
+          <span class="pager-dir">下一篇 &rarr;</span>
+          <span class="pager-title">寒假整活实录</span>
+        </a>
+        
+      </nav>
+    </div>
+
+    
+    <aside class="post-toc-col" aria-label="文章目录">
+      <div class="toc-card glass-panel">
+        <div class="toc-title">目录</div>
+        <div class="toc-body" id="postToc">
+          <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%80%E7%9F%AD%E4%BB%8B%E7%BB%8D"><span class="toc-text">简短介绍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%89%B9%E6%80%A7"><span class="toc-text">特性</span></a></li></ol>
+        </div>
+      </div>
+    </aside>
+    
+  </article>
+</main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner glass-panel">
+      <div class="footer-left">
+        <span>&copy; 2022–2026 Bowen Deng</span>
+        
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span>Crafted with Liquid Glass</span>
+        
+      </div>
+      <div class="footer-right">
+        
+        <a href="https://www.ddwwbb.cn/" target="_blank" rel="noopener noreferrer" class="footer-link">
+          Academic Homepage
+        </a>
+        
+        
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/liquid-glass.js"></script>
+</body>
+</html>

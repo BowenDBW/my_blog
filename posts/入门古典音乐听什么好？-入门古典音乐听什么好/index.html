@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-mode="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入门古典音乐听什么好？ · Bowen&#39;s Blog</title>
+  <meta name="description" content="Bowen Deng&#39;s personal blog — thoughts on technology, music, life, and photography.">
+  
+  <link rel="icon" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  
+
+  <!-- Browser-first light/dark mode detection (session override only) -->
+  <script>
+    (function() {
+      try { localStorage.removeItem('lg-theme'); } catch (e) {}
+      var saved = null;
+      try { saved = sessionStorage.getItem('lg-theme-override'); } catch (e) {}
+      var def = 'auto';
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = saved || (def === 'auto' ? (prefersDark ? 'dark' : 'light') : def);
+      document.documentElement.setAttribute('data-theme', mode);
+    })();
+  </script>
+
+  <!-- Theme tokens injected from _config.liquid-glass.yml -->
+  <style>
+    :root {
+      --lg-blur: 4px;
+      --lg-sat: 185%;
+      --lg-radius: 22px;
+      --lg-pill: 999px;
+      --lg-max-w: 1080px;
+      --lg-read-w: 820px;
+      --lg-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --lg-font-mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+      --lg-base-size: 16px;
+      --lg-photo-cols-d: 3;
+      --lg-photo-cols-t: 2;
+      --lg-photo-cols-m: 1;
+      --lg-photo-gap: 18px;
+      --banner-mask: 0.32;
+
+      --bg: #eaeff7;
+      --surface: rgba(255, 255, 255, 0.38);
+      --surface-strong: rgba(255, 255, 255, 0.54);
+      --border: rgba(255, 255, 255, 0.56);
+      --specular: rgba(255, 255, 255, 0.94);
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --orb-1: rgba(116, 178, 255, 0.36);
+      --orb-2: rgba(167, 139, 250, 0.26);
+      --orb-3: rgba(125, 211, 252, 0.28);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #070b14;
+      --surface: rgba(18, 24, 38, 0.22);
+      --surface-strong: rgba(24, 32, 50, 0.34);
+      --border: rgba(255, 255, 255, 0.20);
+      --specular: rgba(255, 255, 255, 0.38);
+      --text: #f3f6fc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.18);
+      --orb-1: rgba(56, 139, 253, 0.30);
+      --orb-2: rgba(139, 92, 246, 0.24);
+      --orb-3: rgba(45, 212, 191, 0.18);
+    }
+  </style>
+
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  
+  <link rel="stylesheet" href="/custom.css">
+  
+</head>
+<body class="page-home">
+  <!-- Optical Liquid Glass Refraction & RGB Chromatic Dispersion Filters -->
+  <svg class="lg-svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="lg-refract-pill" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feImage id="lgPillMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="23" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="28" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="33" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh"/>
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh"/>
+        <feBlend in="rgCh" in2="bCh" mode="screen" result="dispersed"/>
+        <feImage id="lgPillSpec" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="specMap"/>
+        <feBlend in="dispersed" in2="specMap" mode="screen"/>
+      </filter>
+
+      <filter id="lg-refract-card" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feImage id="lgCardMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="23" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="28" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="33" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh"/>
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh"/>
+        <feBlend in="rgCh" in2="bCh" mode="screen" result="dispersed"/>
+        <feImage id="lgCardSpec" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="specMap"/>
+        <feBlend in="dispersed" in2="specMap" mode="screen"/>
+      </filter>
+    </defs>
+  </svg>
+
+  
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  
+
+  
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  
+
+  <header class="nav-shell" id="navShell">
+    <nav class="glass-nav" id="glassNav" aria-label="Main Navigation">
+      <a class="nav-brand" href="/">
+        <span class="brand-drop" aria-hidden="true"></span>
+        <span class="nav-title">Bowen&#39;s Blog</span>
+      </a>
+
+      <div class="nav-links-wrap" id="navLinksWrap">
+        <span class="nav-liquid-lens" id="navLiquidLens" aria-hidden="true"></span>
+        <ul class="nav-links" id="navLinks">
+          
+          <li>
+            <a href="/"
+               class="nav-link is-active"
+               >
+              <span>首页</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="/archives/"
+               class="nav-link"
+               >
+              <span>归档</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="/photos/"
+               class="nav-link"
+               >
+              <span>照片墙</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="/friends/"
+               class="nav-link"
+               >
+              <span>友链</span>
+              
+            </a>
+          </li>
+          
+          <li>
+            <a href="https://www.ddwwbb.cn/"
+               class="nav-link"
+               target="_blank" rel="noopener noreferrer">
+              <span>个人主页</span>
+              
+              <svg class="ext-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <button class="glass-icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="glass-icon-btn nav-menu-btn" id="mobileMenuBtn" type="button" aria-label="打开导航菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile glass drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner glass-panel">
+        
+        <a href="/"
+           class="mobile-nav-link is-active"
+           >
+          <span>首页</span>
+          
+        </a>
+        
+        <a href="/archives/"
+           class="mobile-nav-link"
+           >
+          <span>归档</span>
+          
+        </a>
+        
+        <a href="/photos/"
+           class="mobile-nav-link"
+           >
+          <span>照片墙</span>
+          
+        </a>
+        
+        <a href="/friends/"
+           class="mobile-nav-link"
+           >
+          <span>友链</span>
+          
+        </a>
+        
+        <a href="https://www.ddwwbb.cn/"
+           class="mobile-nav-link"
+           target="_blank" rel="noopener noreferrer">
+          <span>个人主页</span>
+          
+          <svg class="ext-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          
+        </a>
+        
+      </div>
+    </div>
+  </header>
+
+  
+
+<main class="main-container no-cover-main">
+  <article class="post-layout has-toc">
+    <div class="post-main">
+      <header class="plain-post-head glass-panel">
+        <h1 class="plain-post-title">入门古典音乐听什么好？</h1>
+        <div class="plain-post-meta">
+          <time datetime="2022-11-14">2022-11-14</time>
+          
+          <span>·</span>
+          <span>2202 字</span>
+          <span>·</span>
+          <span>7 min read</span>
+          
+        </div>
+      </header>
+
+      <div class="post-body glass-panel markdown-body" id="postBody">
+        <h3 id="0-你为什么要听古典？"><a href="#0-你为什么要听古典？" class="headerlink" title="0. 你为什么要听古典？"></a>0. 你为什么要听古典？</h3><p>Well，刚点击进来，先被反问一句，你可能有些一头雾水。因为至少在国内，大家对“古典音乐”这个类别的音乐接触并不多，甚至颇有成见。作为国内数一数二大厂的音乐软件，会对听古典音乐的人做出如此评价：</p>
+<p><img src="https://pic.imgdb.cn/item/65f97fdb9f345e8d03e5ee7c.jpg"></p>
+<p>所以不论是纯粹出于好奇心 or not 的你，当点进来时，不妨先思考这样的一个问题：“你为什么要听古典音乐？”</p>
+<p>相信部分真正思考了这个问题的人可能会回答：“培养我的雅兴，提升我的思想境界，陶冶情操。”</p>
+<p>Hold on... 如果你是这样想的，那么说明你对古典音乐确实有很大的偏见。</p>
+<p>事实上，古典音乐并非都很“雅”，甚至有时会很俗。例如当你看到奥芬巴赫以希腊神话改编的歌剧《地狱中的奥菲欧》里中一堆女演员撩起裙子手舞足蹈冲着你笑；再例如莫扎特的歌剧《费加罗的婚礼》中混乱的感情关系后，你还会觉得“古典音乐”是用于培养西方人的雅兴吗？</p>
+<p>正好比《红楼梦》在以前被列为十八禁而如今却被尊为四大名著之首，古典音乐在西方的重要程度，也可以理解为西方人对其自身文明的一种认同感，对过去西方生活的一种窥探。毕竟在那个电影电视还未出现的年代，各种小剧场、音乐厅，正是他们平常的一种消遣方式；歌剧的取材，音乐的风格与情感，也都是基于他们的作品与当时的社会环境：例如早期的西方音乐题材大多数是宗教主题；巴洛克时期仍是宗教主题但是在马丁路德为代表的宗教改革下已经算是貌合神离了；浪漫主义时期的歌剧题材多以民族独立与自由爱情为主，这也是因当时民族主义兴起与一轮又一轮的思想解放运动所推。总之可以这么说：虽然西方的古典音乐很多都没有歌词，很多题材都与名著，神话有关，但古典音乐，其实是反映当时西方人的社会思潮与风气、价值观最好的历史书之一。欣赏这些古典乐的同时，了解一些其作者背后的故事，你就会明白，为什么西方人对古典乐情有独钟。</p>
+<p>那么从我们个人角度讲，听古典音乐，又有什么好处呢？</p>
+<h3 id="1-留给自己一些想象的空间"><a href="#1-留给自己一些想象的空间" class="headerlink" title="1. 留给自己一些想象的空间"></a>1. 留给自己一些想象的空间</h3><p>我仍记得六年级的音乐鉴赏课上，我的音乐老师发给每个同学一张纸，让大家描绘一下你听到的是什么画面。他当时播放的曲目是瓦格纳的《女武神的飞行》。很显然，大家画的千奇百怪，我当时画了个波涛汹涌的海面上一艘帆船正在破风航行。瓦格纳作为浪漫主义时期“反三俗”的急先锋，我们这些小屁孩显然是无法领会北欧神话的精神，但是这并不影响我们去欣赏一段富有情感的曲目。因为我们年龄不同、所处的环境不同、阅历不同，我们并没有必要跟他人想的一模一样，然而不论我们经历什么我们始终有一样东西是一样并且能够高度概括的，那就是我们喜怒哀乐的情感。</p>
+<p>现在，你可以尝试在自己的脑海里去描绘你所想到的画面：</p>
+<p>在听到马斯卡尼《乡村骑士间奏曲》时，你是否会描绘着你梦中情人的模样？</p>
+<iframe src="//player.bilibili.com/player.html?aid=73682145&bvid=BV1mE41187rg&cid=126027034&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+
+<p>Well，你可能说我脱单了，那好不如感受下自然的壮美：在听到贝多芬《第六交响曲-第二乐章》描绘的田园时，你是否会有种身临其境的感觉呢？</p>
+<iframe src="//player.bilibili.com/player.html?aid=711448844&bvid=BV1VD4y1D74T&cid=216967948&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+
+<p>或者说你现在心情五味杂陈，自然的风景无暇入目，生活的琐事繁重不堪，那不如感受下同样是贝多芬所谱写的《第五交响曲-第二乐章》，听贝多芬向你诉说着世间的阴晴冷暖，你是否会相信”命运来敲门呢“？</p>
+<iframe src="//player.bilibili.com/player.html?aid=8693358&bvid=BV17x411y7aA&cid=14321520&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+
+<p>很显然，你画面中的田园可能是江南的小桥流水，可能是华北平原上一望无际的稻田，也可能是山丘间一块块连绵不断的梯田，总之你不太可能想到当时贝多芬所处的海利根斯塔特长的是什么样的。所以聆听古典音乐，相较于歌词中具体的意象，你会拥有更多的想象空间。</p>
+<p>当然这时候你可能会问，哎呀这不挺高雅的吗，你可真能装B呢哈哈。</p>
+<h3 id="2-把音乐纯当故事看"><a href="#2-把音乐纯当故事看" class="headerlink" title="2. 把音乐纯当故事看"></a>2. 把音乐纯当故事看</h3><p>就像我刚才说的，如果你实在是一时半会儿接受不了上面的几个曲子，那不如咱就看看我最开始提到的浪漫主义时期的法、意歌剧。这个类别的作品挺适合只是为了听着玩玩权当入门的人群。</p>
+<p>首先从作品表达的价值观上，这类作品主要就体现民族意识与自由爱情；其次从受众上，观看歌剧的受众逐渐转向民众，这点从《波尔蒂契的哑女》直接引发群众游行直到最后比利时独立就能看出。最后从演出形式上，歌剧厅和电影院其实已经非常相近了。所以，与其说你在欣赏古典音乐，不如说你在看19世纪西方人拍的电影。既然如此，为何不 try try？</p>
+<h3 id="3-音乐推荐"><a href="#3-音乐推荐" class="headerlink" title="3. 音乐推荐"></a>3. 音乐推荐</h3><p>既然是要入门，根据我与我的本科音乐鉴赏老师的观点，听耳熟能详的曲目和故事性丰富的曲目更容易让 new comer 驻足，那么接下来我将会以西方音乐的不同阶段列举一些代表作家的经典曲目：</p>
+<h4 id="1）巴洛克时期"><a href="#1）巴洛克时期" class="headerlink" title="1）巴洛克时期"></a>1）巴洛克时期</h4><h5 id="巴赫"><a href="#巴赫" class="headerlink" title="巴赫"></a>巴赫</h5><ul>
+<li><p>《十二平均律》第一首《C大调前奏曲》BWV 846</p>
+<iframe src="//player.bilibili.com/player.html?aid=83303926&bvid=BV1jJ411H7BJ&cid=142512873&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>康塔塔“Jesus，万民敬仰的喜悦”，BWV 147</p>
+<iframe src="//player.bilibili.com/player.html?aid=766382625&bvid=BV1kr4y1h7sd&cid=505660827&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>G大调小步舞曲 BWV Anh 114</p>
+<iframe src="//player.bilibili.com/player.html?aid=678836392&bvid=BV15m4y1Z7ec&cid=500911314&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="维尔瓦第"><a href="#维尔瓦第" class="headerlink" title="维尔瓦第"></a>维尔瓦第</h5><ul>
+<li>四季-春<iframe src="//player.bilibili.com/player.html?aid=591097957&bvid=BV1yq4y1d7Ch&cid=424511135&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="亨德尔"><a href="#亨德尔" class="headerlink" title="亨德尔"></a>亨德尔</h5><ul>
+<li><p>哈利路亚</p>
+<iframe src="//player.bilibili.com/player.html?aid=36594246&bvid=BV1Lt411y7Sf&cid=64261209&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>水上音乐</p>
+<iframe src="//player.bilibili.com/player.html?aid=9182614&bvid=BV1sx411r7F8&cid=15171897&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>示巴女王入场</p>
+<iframe src="//player.bilibili.com/player.html?aid=465854293&bvid=BV1i5411f7Hs&cid=489809696&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h4 id="2）古典主义时期"><a href="#2）古典主义时期" class="headerlink" title="2）古典主义时期"></a>2）古典主义时期</h4><h5 id="海顿"><a href="#海顿" class="headerlink" title="海顿"></a>海顿</h5><ul>
+<li><p>第四十五交响曲-离别</p>
+<iframe src="//player.bilibili.com/player.html?aid=457147242&bvid=BV17541187y6&cid=240022278&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>第九十四交响曲-惊愕</p>
+<iframe src="//player.bilibili.com/player.html?aid=968355898&bvid=BV1pp4y1X7Va&cid=195575226&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="莫扎特"><a href="#莫扎特" class="headerlink" title="莫扎特"></a>莫扎特</h5><ul>
+<li><p>第十三小夜曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=896910717&bvid=BV17A4y1Z7hz&cid=730549515&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>第四十号交响曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=16175971&bvid=BV1Fx41177L4&cid=26399490&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>歌剧：费加罗的婚礼</p>
+<iframe src="//player.bilibili.com/player.html?aid=17074944&bvid=BV1LW411h7ok&cid=27904454&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>歌剧：魔笛</p>
+<iframe src="//player.bilibili.com/player.html?aid=88837631&bvid=BV1b7411G7cg&cid=151751125&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>魔笛中的咏叹调：夜后咏叹调</p>
+<iframe src="//player.bilibili.com/player.html?aid=8426475&bvid=BV1qx41117ed&cid=13872074&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="贝多芬"><a href="#贝多芬" class="headerlink" title="贝多芬"></a>贝多芬</h5><ul>
+<li><p>月光奏鸣曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=753656036&bvid=BV1fk4y1z7gW&cid=209102996&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>第九交响曲 欢乐颂 大合唱</p>
+<iframe src="//player.bilibili.com/player.html?aid=8580343&bvid=BV1Gx41127yz&cid=14128045&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="帕格尼尼"><a href="#帕格尼尼" class="headerlink" title="帕格尼尼"></a>帕格尼尼</h5><ul>
+<li>钟<iframe src="//player.bilibili.com/player.html?aid=668292533&bvid=BV16a4y1e7Kh&cid=196816412&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h4 id="3）浪漫主义时期"><a href="#3）浪漫主义时期" class="headerlink" title="3）浪漫主义时期"></a>3）浪漫主义时期</h4><h5 id="柴可夫斯基"><a href="#柴可夫斯基" class="headerlink" title="柴可夫斯基"></a>柴可夫斯基</h5><ul>
+<li><p>芭蕾舞剧：胡桃夹子</p>
+<iframe src="//player.bilibili.com/player.html?aid=8658621&bvid=BV1Nx411y7dm&cid=14262131&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+<li><p>芭蕾舞剧：天鹅湖</p>
+<iframe src="//player.bilibili.com/player.html?aid=379930312&bvid=BV1UZ4y1Q7x8&cid=463237391&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>1812序曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=92764080&bvid=BV1ME411n7Vx&cid=158380876&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="门德尔松"><a href="#门德尔松" class="headerlink" title="门德尔松"></a>门德尔松</h5><ul>
+<li><p>仲夏夜之梦（序曲）</p>
+<iframe src="//player.bilibili.com/player.html?aid=26407805&bvid=BV1Bs411p7eM&cid=45376330&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>赫布里底群岛（序曲）</p>
+<iframe src="//player.bilibili.com/player.html?aid=243366231&bvid=BV1zv411z7Dg&cid=197155836&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>E小调小提琴协奏曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=70581845&bvid=BV19E411Z721&cid=122285416&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="罗西尼"><a href="#罗西尼" class="headerlink" title="罗西尼"></a>罗西尼</h5><ul>
+<li><p>威廉退尔（序曲）</p>
+<iframe src="//player.bilibili.com/player.html?aid=497922198&bvid=BV1pK41157sR&cid=184752434&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>塞维利亚的理发师（序曲）</p>
+<iframe src="//player.bilibili.com/player.html?aid=641120165&bvid=BV1wY4y1h7DG&cid=588016150&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>贼雀（序曲）</p>
+<iframe src="//player.bilibili.com/player.html?aid=680653366&bvid=BV1vS4y1j7YN&cid=486330395&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="威尔第"><a href="#威尔第" class="headerlink" title="威尔第"></a>威尔第</h5><ul>
+<li><p>饮酒歌</p>
+<iframe src="//player.bilibili.com/player.html?aid=797212755&bvid=BV1vy4y1k7qY&cid=239358718&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>女人善变</p>
+<iframe src="//player.bilibili.com/player.html?aid=42320998&bvid=BV1bb411k7TL&cid=74280205&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>凯旋进行曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=90562545&bvid=BV1n7411w7PE&cid=154657428&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>希伯来奴隶大合唱</p>
+<iframe src="//player.bilibili.com/player.html?aid=285361472&bvid=BV1Vf4y1S7QA&cid=181561897&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="德沃夏克"><a href="#德沃夏克" class="headerlink" title="德沃夏克"></a>德沃夏克</h5><ul>
+<li><p>第九交响曲：自新大陆 第四乐章</p>
+<iframe src="//player.bilibili.com/player.html?aid=808284623&bvid=BV1e34y1i7Hz&cid=487110640&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>美国四重奏</p>
+<iframe src="//player.bilibili.com/player.html?aid=20624145&bvid=BV17W411s7aS&cid=33744065&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>斯拉夫舞曲 Op.72 No.2</p>
+<iframe src="//player.bilibili.com/player.html?aid=10481262&bvid=BV19x411m7n8&cid=17308253&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="施特劳斯家族"><a href="#施特劳斯家族" class="headerlink" title="施特劳斯家族"></a>施特劳斯家族</h5><ul>
+<li><p>拉德斯基进行曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=843674785&bvid=BV1M54y1s7NZ&cid=282124042&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>电闪雷鸣波尔卡</p>
+<iframe src="//player.bilibili.com/player.html?aid=385081697&bvid=BV1RZ4y1q7zC&cid=749890392&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>蓝色多瑙河</p>
+<iframe src="//player.bilibili.com/player.html?aid=977897417&bvid=BV1V44y1j781&cid=476792784&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="乔治·比才"><a href="#乔治·比才" class="headerlink" title="乔治·比才"></a>乔治·比才</h5><ul>
+<li><p>卡门（序曲）</p>
+<iframe src="//player.bilibili.com/player.html?aid=40677126&bvid=BV1Jt411H7Da&cid=71440543&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>阿莱城姑娘：法兰多拉舞曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=298278123&bvid=BV1CF411g7C9&cid=577960862&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="奥芬巴赫"><a href="#奥芬巴赫" class="headerlink" title="奥芬巴赫"></a>奥芬巴赫</h5><ul>
+<li>康康舞曲<iframe src="//player.bilibili.com/player.html?aid=76086781&bvid=BV1dJ41127N9&cid=130153212&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="柏辽兹"><a href="#柏辽兹" class="headerlink" title="柏辽兹"></a>柏辽兹</h5><ul>
+<li>幻想交响曲：第二乐章-舞曲<iframe src="//player.bilibili.com/player.html?aid=52115951&bvid=BV1g4411e74Y&cid=91231699&page=2" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h4 id="4）现代主义时期"><a href="#4）现代主义时期" class="headerlink" title="4）现代主义时期"></a>4）现代主义时期</h4><h5 id="格什温"><a href="#格什温" class="headerlink" title="格什温"></a>格什温</h5><ul>
+<li><p>蓝色狂想曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=9842263&bvid=BV1ux411D7SS&cid=16271890&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>一个美国人在巴黎</p>
+<iframe src="//player.bilibili.com/player.html?aid=27186582&bvid=BV1Ys411E7Qk&cid=46857378&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="普罗科菲耶夫"><a href="#普罗科菲耶夫" class="headerlink" title="普罗科菲耶夫"></a>普罗科菲耶夫</h5><ul>
+<li><p>第99进行曲 &amp; 彼得与狼童话剧</p>
+<iframe src="//player.bilibili.com/player.html?aid=431372803&bvid=BV1YG411E7xh&cid=855727830&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>第一交响曲：古典</p>
+<iframe src="//player.bilibili.com/player.html?aid=773861459&bvid=BV1P14y177rY&cid=855746143&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="肖斯塔科维奇"><a href="#肖斯塔科维奇" class="headerlink" title="肖斯塔科维奇"></a>肖斯塔科维奇</h5><ul>
+<li>第二爵士组曲<iframe src="//player.bilibili.com/player.html?aid=62703404&bvid=BV1Kt411N7wX&cid=108944723&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+<h5 id="拉赫玛尼诺夫"><a href="#拉赫玛尼诺夫" class="headerlink" title="拉赫玛尼诺夫"></a>拉赫玛尼诺夫</h5><ul>
+<li><p>第二钢琴协奏曲-第二乐章</p>
+<iframe src="//player.bilibili.com/player.html?aid=8392132&bvid=BV1sx41117YL&cid=13814355&page=2" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+</li>
+<li><p>帕格尼尼主题变奏曲</p>
+<iframe src="//player.bilibili.com/player.html?aid=337246494&bvid=BV1DR4y1s7bx&cid=457295359&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe></li>
+</ul>
+
+      </div>
+
+      <nav class="post-pager" aria-label="相邻文章">
+        
+        <a href="/posts/%E5%AF%92%E5%81%87%E6%95%B4%E6%B4%BB%E5%AE%9E%E5%BD%95-%E5%AF%92%E5%81%87%E6%95%B4%E6%B4%BB%E5%AE%9E%E5%BD%95/" class="pager-card glass-panel glass-panel-refract">
+          <span class="pager-dir">&larr; 上一篇</span>
+          <span class="pager-title">寒假整活实录</span>
+        </a>
+        
+        
+        <a href="/posts/%E4%BD%BF%E7%94%A8Frp%E7%A9%BF%E9%80%8F%E5%86%85%E7%BD%91%E6%9C%8D%E5%8A%A1-shi-yong-frp-chuan-tou-nei-wang-fu-wu/" class="pager-card glass-panel glass-panel-refract pager-next">
+          <span class="pager-dir">下一篇 &rarr;</span>
+          <span class="pager-title">使用Frp穿透内网服务</span>
+        </a>
+        
+      </nav>
+    </div>
+
+    
+    <aside class="post-toc-col" aria-label="文章目录">
+      <div class="toc-card glass-panel">
+        <div class="toc-title">目录</div>
+        <div class="toc-body" id="postToc">
+          <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#0-%E4%BD%A0%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%90%AC%E5%8F%A4%E5%85%B8%EF%BC%9F"><span class="toc-text">0. 你为什么要听古典？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%95%99%E7%BB%99%E8%87%AA%E5%B7%B1%E4%B8%80%E4%BA%9B%E6%83%B3%E8%B1%A1%E7%9A%84%E7%A9%BA%E9%97%B4"><span class="toc-text">1. 留给自己一些想象的空间</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8A%8A%E9%9F%B3%E4%B9%90%E7%BA%AF%E5%BD%93%E6%95%85%E4%BA%8B%E7%9C%8B"><span class="toc-text">2. 把音乐纯当故事看</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%9F%B3%E4%B9%90%E6%8E%A8%E8%8D%90"><span class="toc-text">3. 音乐推荐</span></a></li></ol>
+        </div>
+      </div>
+    </aside>
+    
+  </article>
+</main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner glass-panel">
+      <div class="footer-left">
+        <span>&copy; 2022–2026 Bowen Deng</span>
+        
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span>Crafted with Liquid Glass</span>
+        
+      </div>
+      <div class="footer-right">
+        
+        <a href="https://www.ddwwbb.cn/" target="_blank" rel="noopener noreferrer" class="footer-link">
+          Academic Homepage
+        </a>
+        
+        
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/liquid-glass.js"></script>
+</body>
+</html>
